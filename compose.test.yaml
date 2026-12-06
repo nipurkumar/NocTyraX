@@ -1,0 +1,33 @@
+name: noctyrax-phase3-test
+services:
+  postgres:
+    environment:
+      POSTGRES_DB: noctyrax_test
+  migrate:
+    environment:
+      NOCTYRAX_MIGRATION_URL: 'postgresql+psycopg://noctyrax_owner:${NOCTYRAX_OWNER_PASSWORD:?Set migration password}@postgres/noctyrax_test'
+      NOCTYRAX_ALLOW_FOUNDATION_DOWNGRADE: disposable
+  api:
+    ports: !override
+      - '127.0.0.1:8732:8000'
+    environment:
+      NOCTYRAX_DATABASE_URL: 'postgresql+psycopg://noctyrax_runtime:${NOCTYRAX_RUNTIME_PASSWORD:?Set runtime password}@postgres/noctyrax_test'
+  test:
+    profiles: [test]
+    build:
+      context: ./apps/api
+      target: test
+    image: noctyrax-api:test
+    environment:
+      NOCTYRAX_RUN_DB_TESTS: 'yes'
+      NOCTYRAX_DATABASE_URL: 'postgresql+psycopg://noctyrax_runtime:${NOCTYRAX_RUNTIME_PASSWORD:?Set runtime password}@postgres/noctyrax_test'
+      NOCTYRAX_MIGRATION_URL: 'postgresql+psycopg://noctyrax_owner:${NOCTYRAX_OWNER_PASSWORD:?Set migration password}@postgres/noctyrax_test'
+      NOCTYRAX_REDIS_URL: 'redis://:${NOCTYRAX_REDIS_PASSWORD:?Set Redis password}@redis:6379/0'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    networks: [data]
+    mem_limit: 384m
+    cpus: 1

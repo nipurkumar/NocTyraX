@@ -1,5 +1,7 @@
 # Decisions
 
+- Phase 4 stores global identity and delivery data separately from tenant data. The runtime role gains only the account-table grants needed for this phase. Invitations create onboarding receipts and leave membership grants to Phase 6. Cookie-authenticated changes require an exact Origin and session-bound CSRF token. Email links use fragments and the mail queue encrypts delivery payloads at rest.
+
 | ID | Decision | Reason / status |
 | --- | --- | --- |
 | D0001 | Use the 30 phases in PLANS.md | Owner directive supersedes historical sequencing; product scope preserved. |
@@ -27,3 +29,20 @@ Future project-local cache preference: ignored .cache/npm and .cache/uv under th
 | D0015 | Defer helper engine/browser setup until relevant phase | Impeccable can download/execute binaries; Playwright absent in current Python. Two safe helper help checks passed; full workflows not claimed. |
 
 D0007's initial missing-skill observation is superseded: all five collections are now present in the project. No duplicate installation was needed.
+
+## Phase 1 decisions
+
+D0005's architecture deferral has been resolved through [Phase 1 ADRs](docs/adr/PHASE_1_DECISIONS.md). Technology version pins await dependency and image checks. Phase 1 is complete and Phase 2 remains subject to owner authorization.
+
+
+## Phase 2 decisions
+
+- Shared semantic CSS and native HTML controls provide a dependency-free foundation for the later Next.js integration. The isolated showcase uses a local in-memory fixture and persists only the theme preference.
+- The NocTyraX identity uses a folded signal mark, graphite and signal lime, and distinct severity tones with text labels. Public graphics use a bounded procedural canvas. Operational surfaces use static tables and panels with restrained motion.
+
+
+## Phase 3 decisions
+
+- Use separate PostgreSQL bootstrap, migration and runtime roles. Runtime has bounded grants, transaction-local tenant scopes and checks for forced RLS and role privilege drift on the readiness and tenant paths.
+- Place durable events in a tenant-scoped transactional outbox. Introduce a dispatcher with the first authorized consumer. Redis holds transient state only, and the Next.js status page queries the API from the server.
+- Compose reserves loopback 8730 and the standalone web uses 8731. The disposable integration profile uses project noctyrax-phase3-test, database noctyrax_test and loopback port 8732. Keep rolling image baselines and dependency ranges provisional until registry, compatibility and audit checks pass.

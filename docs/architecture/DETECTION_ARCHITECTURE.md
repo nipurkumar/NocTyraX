@@ -1,0 +1,5 @@
+# Detection architecture
+
+Store immutable Sigma rule versions, fixture hashes, execution results and ATT&CK mappings. Parse a bounded SafeLoader-compatible YAML subset with depth, alias, operator and time limits. Validate Sigma fields and supported logsource/condition against the canonical event catalog. Compile to allowlisted typed predicates or use an approved adapter that emits parameterized queries. Reject arbitrary SQL, dynamic code, shell and unbounded regex. No network or privileged credentials in rule-test workers. Use resource budgets and synthetic or approved tenant-specific fixtures with independent permission.
+
+Draft → Tested → Approved → Active → Retired. Independent approver validates test evidence and digest. Activation changes a single version pointer transactionally and publishes an outbox update. Rollback reactivates an approved immutable version with audit. Keep prior version on invalid activation or worker lag. Findings carry rule/version and provenance. Record suppression with expiry and reason, false-positive dispositions and coverage keyed to catalog release. Benchmark before claiming accuracy.

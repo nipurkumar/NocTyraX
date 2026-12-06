@@ -1,0 +1,7 @@
+# Soar architecture
+
+Use immutable, validated playbook DAG versions with typed triggers, condition expressions, approval gates, bounded parallelism and allowlisted defensive adapter actions. Run state is Queued → Running → Waiting approval → Running → Completed, Failed, Cancelled or Needs reconciliation. Version and freeze inputs at request. Simulation and dry run report intended actions against fixtures with no side-effect credentials or live egress. Enforce deadline, cancellation checkpoints and bounded safe retries.
+
+Privilege policy binds target tenant, configured connector, allowed actions, case scope and environment. Approval binds step, action digest, requester, approved target, version and expiry. Require independent human approval and recent step-up for potentially disruptive effects. Recheck authorization, approval and tenant state before dispatch. Workers use deployment-specific service identities and fixed provider operations. Deny arbitrary commands, code and generic outbound requests.
+
+Persist execution and per-step outcomes. Claim once with a lease and stable provider effect key. If an effect times out with unknown outcome, reconcile with provider before retry or escalate to a human. Cancellation prevents new dispatch and reports completed or uncertain effects. Use audit records for trigger, policy decision, approval, dispatch and settlement. Demo and training simulate effects only.

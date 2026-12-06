@@ -1,14 +1,14 @@
 # Authorized 30-phase roadmap
 
-This owner-approved roadmap supersedes the original 21-phase roadmap and historical skill phase labels without reducing scope. Only Phase 0 is authorized.
+This owner-approved roadmap supersedes the original 21-phase roadmap and historical skill phase labels without reducing scope. Phases 0–2 are complete. The owner authorized Phase 3. Live verification is pending. Phase 4 requires explicit owner authorization.
 
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 0 | Environment, skills and repository initialization | Passed — see final completion report |
-| 1 | System architecture and threat modelling | Not authorized |
-| 2 | Branding and design system | Not authorized |
-| 3 | Database and backend foundation | Not authorized |
-| 4 | Authentication and account lifecycle | Not authorized |
+| 1 | System architecture and threat modelling | Passed |
+| 2 | Branding and design system | Passed |
+| 3 | Database and backend foundation | Accepted |
+| 4 | Authentication and account lifecycle | Implemented, runtime verification pending |
 | 5 | MFA, passkeys and session security | Not authorized |
 | 6 | Multi-tenancy, RBAC and organizations | Not authorized |
 | 7 | Application shell and navigation | Not authorized |

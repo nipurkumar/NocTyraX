@@ -56,3 +56,10 @@ No identified conflict was executed. This review is not a guarantee that every b
 Local installed trees are ignored under .agents/skills, .codex/skills and .claude/skills. Keep skills-lock.json and this inventory available for version control. Do not delete the installations or modify third-party manifests. Reuse them after task-specific review.
 
 Phase 0: manifest discovery, provenance inventory, targeted conflict review and two read-only help checks. No visual design, app implementation, live browser test or animation work was performed. The 30-phase activation mapping in PLANS.md supersedes historical phase labels in docs/SKILL_ORCHESTRATION.md.
+
+## Phase 1 usage
+
+Applied reviewed local instructions from ui-ux-pro-max to responsive information architecture and accessible navigation, frontend-design to module-specific layouts, design-taste-frontend to public graphics separation, impeccable to distinct public/operational review targets, emil-design-eng to reduced motion and keyboard speed, and webapp-testing to browser acceptance and explicit readiness checks. Native invocation, browser use, checker scripts and third-party launchers were not used. The architecture uses the approved design freedom, tenant-aware server execution and synthetic labels in preference to conflicting kit defaults.
+
+
+Phase 2 applied the reviewed local guidance for responsive hierarchy (UI UX Pro Max), public visual composition (Taste and Frontend Design), operational contrast and polish (Impeccable), restrained motion and focus (Emil), and rendered browser workflow checks (Webapp Testing). The showcase uses its own assets and local browser checks.

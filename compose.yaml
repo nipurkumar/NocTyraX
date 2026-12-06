@@ -1,0 +1,102 @@
+name: noctyrax
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: noctyrax
+      POSTGRES_USER: noctyrax_bootstrap
+      POSTGRES_PASSWORD: ${NOCTYRAX_POSTGRES_PASSWORD:?Set a unique bootstrap password}
+      NOCTYRAX_OWNER_PASSWORD: ${NOCTYRAX_OWNER_PASSWORD:?Set a unique migration password}
+      NOCTYRAX_RUNTIME_PASSWORD: ${NOCTYRAX_RUNTIME_PASSWORD:?Set a unique runtime password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/01-roles.sh:/docker-entrypoint-initdb.d/01-roles.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'PGPASSWORD="$$POSTGRES_PASSWORD" psql -X -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -Atqc "SELECT 1" | grep -qx 1']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 640m
+    cpus: 1
+    networks: [data]
+  redis:
+    image: redis:7.4
+    environment:
+      REDIS_PASSWORD: ${NOCTYRAX_REDIS_PASSWORD:?Set a unique Redis password}
+    command: [sh, -ec, 'exec redis-server --requirepass "$$REDIS_PASSWORD" --maxmemory 64mb --maxmemory-policy noeviction --save ""']
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -qx PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    mem_limit: 128m
+    cpus: 0.5
+    networks: [data]
+  migrate:
+    build: ./apps/api
+    image: noctyrax-api:local
+    command: [/app/.venv/bin/alembic, upgrade, head]
+    environment:
+      NOCTYRAX_MIGRATION_URL: 'postgresql+psycopg://noctyrax_owner:${NOCTYRAX_OWNER_PASSWORD:?Set migration password}@postgres/noctyrax'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 0.5
+    networks: [data]
+  api:
+    build: ./apps/api
+    image: noctyrax-api:local
+    environment:
+      NOCTYRAX_DATABASE_URL: 'postgresql+psycopg://noctyrax_runtime:${NOCTYRAX_RUNTIME_PASSWORD:?Set runtime password}@postgres/noctyrax'
+      NOCTYRAX_REDIS_URL: 'redis://:${NOCTYRAX_REDIS_PASSWORD:?Set Redis password}@redis:6379/0'
+      NOCTYRAX_TRUSTED_HOSTS: '["localhost","127.0.0.1","api"]'
+      NOCTYRAX_AUTH_ORIGIN: ${NOCTYRAX_AUTH_ORIGIN:-https://localhost}
+      NOCTYRAX_AUTH_LOCAL_DEV: ${NOCTYRAX_AUTH_LOCAL_DEV:-false}
+      NOCTYRAX_AUTH_MAIL_KEY: ${NOCTYRAX_AUTH_MAIL_KEY:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:8730:8000'
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/api/v1/health/ready", timeout=5).close()']
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 10s
+    mem_limit: 384m
+    cpus: 1
+    networks: [data, ingress]
+  mail:
+    profiles: [mail]
+    image: noctyrax-api:local
+    command: [/app/.venv/bin/python, -m, noctyrax.mail]
+    environment:
+      NOCTYRAX_DATABASE_URL: 'postgresql+psycopg://noctyrax_runtime:${NOCTYRAX_RUNTIME_PASSWORD:?Set runtime password}@postgres/noctyrax'
+      NOCTYRAX_REDIS_URL: 'redis://:${NOCTYRAX_REDIS_PASSWORD:?Set Redis password}@redis:6379/0'
+      NOCTYRAX_AUTH_ORIGIN: ${NOCTYRAX_AUTH_ORIGIN:-https://localhost}
+      NOCTYRAX_AUTH_LOCAL_DEV: ${NOCTYRAX_AUTH_LOCAL_DEV:-false}
+      NOCTYRAX_AUTH_MAIL_KEY: ${NOCTYRAX_AUTH_MAIL_KEY:-}
+      NOCTYRAX_AUTH_MAIL_DIRECTORY: ${NOCTYRAX_AUTH_MAIL_DIRECTORY:-}
+      NOCTYRAX_AUTH_SMTP_HOST: ${NOCTYRAX_AUTH_SMTP_HOST:-}
+      NOCTYRAX_AUTH_SMTP_PORT: ${NOCTYRAX_AUTH_SMTP_PORT:-465}
+      NOCTYRAX_AUTH_SMTP_SENDER: ${NOCTYRAX_AUTH_SMTP_SENDER:-no-reply@noctyrax.invalid}
+      NOCTYRAX_AUTH_SMTP_USER: ${NOCTYRAX_AUTH_SMTP_USER:-}
+      NOCTYRAX_AUTH_SMTP_PASSWORD: ${NOCTYRAX_AUTH_SMTP_PASSWORD:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - local-mail:/app/mail
+    networks: [data, ingress]
+    mem_limit: 192m
+networks:
+  data:
+    internal: true
+  ingress:
+volumes:
+  postgres-data:
+  local-mail:

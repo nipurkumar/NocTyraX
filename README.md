@@ -6,7 +6,7 @@ Owner: Nipur Kumar.
 
 NocTyraX is planned as a persistent, multi-user cybersecurity platform spanning SOC triage, incident investigation, evidence, threat intelligence, detection engineering, controlled response and training.
 
-Current status: **Phase 0 passed with documented verification limits; application not implemented.** Git is initialized on main. The owner verified runtime tools externally; local specifications and 26 skill manifests were independently checked. Docker/WSL sandbox access and native skill dispatch remain limited. Do not interpret this documentation as operational software.
+Current status: **Phase 3 foundation implemented, pending live verification.** Open [the Phase 2 showcase](apps/design-system/index.html) separately to inspect the synthetic design system.
 
 ## Project context
 
@@ -20,5 +20,6 @@ Current status: **Phase 0 passed with documented verification limits; applicatio
 - [Full skill directive](docs/SKILL_ORCHESTRATION.md)
 - [Phase 0 report](docs/phases/PHASE_0_REPORT.md)
 - [Source provenance](docs/phases/SOURCE_PROVENANCE.md)
+- [Phase 1 architecture and acceptance](docs/phases/PHASE_1_REPORT.md)
 
-There is no application startup command yet. Phase 1 requires the owner's review and explicit authorization.
+Phase 3 backend and frontend foundations are in the working tree. See [startup and validation commands](PROGRESS.md#phase-3-validation-in-an-authorized-terminal). Phase 4 requires explicit owner authorization.

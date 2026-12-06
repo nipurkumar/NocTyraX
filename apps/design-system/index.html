@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>NocTyraX — Design system</title>
+<link rel="stylesheet" href="../../packages/ui/tokens.css">
+<link rel="stylesheet" href="../../packages/ui/components.css">
+<link rel="stylesheet" href="showcase.css">
+<script src="showcase.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-inner">
+<a href="#main" class="brand"><span class="mark" aria-hidden="true"></span>NocTyraX</a>
+<nav aria-label="Showcase" class="row"><a href="#operations">Operations</a><a href="#components">Components</a></nav>
+<button class="button" id="theme" aria-pressed="false">Light theme</button>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="title">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="wrap hero-inner">
+<p class="hero-label mono">NocTyraX / Design system</p>
+<h1 id="title">Follow the<br>signal.</h1>
+<p class="hero-copy">A visual system for security teams investigating what changed, why it matters, and where to look next.</p>
+<a class="button primary" href="#operations">Explore the workspace <span aria-hidden="true">&nbsp;↓</span></a>
+</div>
+</section>
+<section class="wrap section" id="operations" aria-labelledby="ops-heading">
+<div class="section-head"><div><p class="kicker mono">SOC workspace</p><h2 id="ops-heading">Alert triage</h2></div><span class="sample mono">Synthetic data</span></div>
+<div class="console">
+<div class="queue">
+<div class="toolbar row">
+<label for="query" class="visually-hidden">Search alerts</label><input class="field" id="query" type="search" placeholder="Search alerts">
+<label for="severity" class="visually-hidden">Severity filter</label><select id="severity" class="field"><option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
+<span id="count" class="mono muted" role="status"></span>
+</div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Alert queue">
+<table><thead><tr><th scope="col">Alert / signal</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">UTC</th></tr></thead><tbody id="records"></tbody></table>
+</div>
+<p id="empty" class="muted empty" hidden>No alerts match these filters.</p>
+</div>
+<aside class="inspector" aria-labelledby="inspect-title">
+<p class="kicker mono">Alert inspector</p><h3 id="inspect-title">Selected alert</h3>
+<p class="muted" id="inspect-copy"></p><dl id="inspect-meta"></dl>
+<button class="button" id="review">Review alert</button>
+<p class="review-state mono" id="review-state" role="status"></p>
+</aside>
+</div>
+<div class="chart"><div><p class="kicker mono">Queue composition</p><h3>Severity distribution</h3><p class="muted">Counts reflect the current filters.</p></div>
+<div id="distribution" class="bars" role="list" aria-label="Alerts by severity"></div></div>
+</section>
+<section class="section spec-section" id="components" aria-labelledby="spec-title"><div class="wrap">
+<div class="section-head"><div><p class="kicker mono">Interface foundations</p><h2 id="spec-title">Components</h2></div></div>
+<div class="spec-grid">
+<div class="stack"><h3>Action hierarchy</h3><div class="row"><button class="button primary" id="preview">Open dialog</button><button class="button" id="reset">Reset filters</button><button class="button" disabled>Unavailable</button></div><p class="muted">Primary actions, quiet actions and disabled states.</p></div>
+<div class="stack"><h3>Severity &amp; status</h3><div class="row"><span class="badge" data-tone="critical">Critical</span><span class="badge" data-tone="high">High</span><span class="badge" data-tone="medium">Medium</span><span class="badge" data-tone="low">Low</span></div><div class="row"><span class="badge">New</span><span class="badge" data-tone="success">Reviewed</span></div></div>
+<div class="stack"><h3>Field validation</h3><label for="sample-input">Alert reference</label><input id="sample-input" class="field" placeholder="NTX-0000" aria-describedby="sample-help"><span id="sample-help" class="muted" aria-live="polite">Use NTX- followed by four digits.</span></div>
+<div class="stack"><h3>Typography</h3><div class="type-display">Trace the source.</div><div>Emphasize the next analyst decision.</div><div class="mono muted">NTX-1042 · 09:42:16 UTC</div></div>
+</div></div></section>
+</main>
+<footer class="wrap footer"><a href="#main" class="brand"><span class="mark" aria-hidden="true"></span>NocTyraX</a><span class="muted">Design system showcase</span></footer>
+<dialog id="dialog" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><p class="muted" id="dialog-copy"></p><div class="row"><button class="button" id="cancel" autofocus>Close</button><button class="button primary" id="confirm">Mark reviewed</button></div></dialog>
+</body></html>
