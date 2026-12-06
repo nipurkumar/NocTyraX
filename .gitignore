@@ -1,0 +1,66 @@
+# Secrets and local deployment configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+.local-deploy/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+# Dependencies, caches, builds and virtual environments
+node_modules/
+.next/
+out/
+dist/
+build/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.npm/
+.uv-cache/
+# Runtime data and private evidence
+/data/
+/evidence/
+/uploads/
+/backups/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.vhdx
+# Test artifacts
+coverage/
+htmlcov/
+playwright-report/
+test-results/
+# Local editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local third-party skill installations; retain skills-lock.json and inventory
+/.agents/skills/
+/.codex/skills/
+/.claude/skills/
+# Tool/browser state and generated artifacts
+.taste-skill/
+.impeccable/
+playwright/.auth/
+*.tsbuildinfo
+.coverage
+.coverage.*
+.hypothesis/
+# Local credentials and package-registry authentication
+/.aws/
+/.npmrc
+/.pypirc
+auth.json
+credentials.json
