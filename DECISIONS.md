@@ -46,3 +46,14 @@ D0005's architecture deferral has been resolved through [Phase 1 ADRs](docs/adr/
 - Use separate PostgreSQL bootstrap, migration and runtime roles. Runtime has bounded grants, transaction-local tenant scopes and checks for forced RLS and role privilege drift on the readiness and tenant paths.
 - Place durable events in a tenant-scoped transactional outbox. Introduce a dispatcher with the first authorized consumer. Redis holds transient state only, and the Next.js status page queries the API from the server.
 - Compose reserves loopback 8730 and the standalone web uses 8731. The disposable integration profile uses project noctyrax-phase3-test, database noctyrax_test and loopback port 8732. Keep rolling image baselines and dependency ranges provisional until registry, compatibility and audit checks pass.
+
+
+## Phase 5A implementation decisions (pending live verification)
+
+Use a separate persistent Fernet key for TOTP seed encryption. Recovery codes are 128-bit random values stored as SHA-256 digests. User row locks serialize factor use and account changes. TOTP uses the RFC 4226/6238 algorithm with standard-library HMAC and reference vectors, without a new dependency. Password and second factor are submitted together; the first password-only response for an enrolled account grants no new session. Factor changes revoke all sessions. Session listing uses a public UUID rather than a session-token digest. WebAuthn remains pending a maintained, compatible, audited library and verified lockfile.
+
+- Owner-directed preview: build public pages and an explicitly isolated browser-local synthetic workspace before completing MFA/tenant authorization. Use `/demo` routes rather than exposing unfinished `/o/[org]` tenant pages. Preserve `/status` readiness, existing authentication routes and lockfiles. Lightweight procedural SVG is an initial graphics implementation, not the final WebGL cinematic experience.
+
+- Expanded public synthetic workspace before operational modules: derive graph, indicator, hunt, asset and report views from the existing fixture corpus; use explicit local-only labels and no external requests. ATT&CK examples are hypotheses, not verified coverage. Exports are marked synthetic. No operational phase acceptance follows from this preview.
+
+- Studio preview: use an ordered bounded workflow with explicit simulated approval per gate, a strict JSON subset of Sigma-style rules, predeclared synthetic evidence digests and browser Web Crypto, and local training/adapter state. No arbitrary execution, external connections, file uploads or durable chain of custody. Preserve existing route registry, tokens and lockfiles.

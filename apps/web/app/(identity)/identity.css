@@ -1,20 +1,331 @@
-.identity-shell{display:grid;grid-template-columns:minmax(14rem,1fr) minmax(22rem,1fr);max-width:69rem;margin-inline:auto;border:1px solid var(--line);min-height:34rem}
-.identity-signal{position:relative;overflow:hidden;background:#141810;isolation:isolate}
-.signal-ridge{position:absolute;inset:-25%;background:repeating-linear-gradient(0deg,transparent 0 13px,#adca69 14px 15px,transparent 16px 22px);transform:rotate(-27deg) skewY(-12deg);mask-image:radial-gradient(ellipse at 52% 45%,black,transparent 56%);opacity:.55}
-.identity-panel{padding:clamp(1.25rem,5vw,4rem);min-width:0;animation:identity-in 180ms ease-out both}
-@keyframes identity-in{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.identity-top,.identity-links{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;justify-content:space-between}
-.identity-wordmark{font:700 1.2rem var(--display);text-decoration:none}
-.identity-panel h1{font:700 clamp(2rem,5vw,3.65rem)/1 var(--display);letter-spacing:-.055em;margin:1.8rem 0 1.1rem}
-.identity-panel form,.identity-field{display:grid;gap:.5rem}
-.identity-panel form{gap:1rem}
-.identity-field label{font-weight:600}
-.identity-field input,.identity-password button{color:var(--fg);background:var(--panel);border:1px solid var(--edge);min-height:2.9rem;border-radius:.22rem;font:inherit;padding:.6rem .75rem}
-.identity-password{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem}
-.identity-submit{justify-self:start;margin-top:.4rem}
-.identity-links{justify-content:flex-start;margin-top:1.3rem}
-.identity-links a{text-underline-offset:.22em}
-.identity-feedback{border-inline-start:2px solid var(--accent);padding-inline-start:.8rem;overflow-wrap:anywhere}
-.identity-muted{color:var(--muted)}
-@media(max-width:44rem){.identity-shell{grid-template-columns:minmax(0,1fr);min-height:0}.identity-signal{height:5rem}.signal-ridge{inset:-100% 0}.identity-panel h1{margin-top:1.2rem}}
-@media(prefers-reduced-motion:reduce){.identity-panel{animation:none}}
+.identity-shell {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) minmax(22rem, 1fr);
+  max-width: 69rem;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  min-height: 34rem;
+}
+.identity-signal {
+  position: relative;
+  overflow: hidden;
+  background: #141810;
+  isolation: isolate;
+}
+.signal-ridge {
+  position: absolute;
+  inset: -25%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 13px,
+    #adca69 14px 15px,
+    transparent 16px 22px
+  );
+  transform: rotate(-27deg) skewY(-12deg);
+  mask-image: radial-gradient(ellipse at 52% 45%, black, transparent 56%);
+  opacity: 0.55;
+}
+.identity-panel {
+  padding: clamp(1.25rem, 5vw, 4rem);
+  min-width: 0;
+  animation: identity-in 180ms ease-out both;
+}
+@keyframes identity-in {
+  from {
+    opacity: 0.65;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.identity-top,
+.identity-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  justify-content: space-between;
+}
+.identity-wordmark {
+  font: 700 1.2rem var(--display);
+  text-decoration: none;
+}
+.identity-panel h1 {
+  font: 700 clamp(2rem, 5vw, 3.65rem)/1 var(--display);
+  letter-spacing: -0.055em;
+  margin: 1.8rem 0 1.1rem;
+}
+.identity-panel form,
+.identity-field {
+  display: grid;
+  gap: 0.5rem;
+}
+.identity-panel form {
+  gap: 1rem;
+}
+.identity-field label {
+  font-weight: 600;
+}
+.identity-field input,
+.identity-password button {
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  min-height: 2.9rem;
+  border-radius: 0.22rem;
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+}
+.identity-password {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem;
+}
+.identity-submit {
+  justify-self: start;
+  margin-top: 0.4rem;
+}
+.identity-links {
+  justify-content: flex-start;
+  margin-top: 1.3rem;
+}
+.identity-links a {
+  text-underline-offset: 0.22em;
+}
+.identity-feedback {
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.identity-muted {
+  color: var(--muted);
+}
+@media (max-width: 44rem) {
+  .identity-shell {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .identity-signal {
+    height: 5rem;
+  }
+  .signal-ridge {
+    inset: -100% 0;
+  }
+  .identity-panel h1 {
+    margin-top: 1.2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity-panel {
+    animation: none;
+  }
+}
+.security-section {
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.security-section h2 {
+  font: 700 1.15rem var(--display);
+  margin: 0.6rem 0 0;
+}
+.security-section p {
+  margin: 0.25rem 0;
+  overflow-wrap: anywhere;
+}
+.security-section form {
+  margin: 0.5rem 0;
+}
+.security-section .identity-links {
+  margin-top: 0;
+}
+.security-enrollment,
+.security-codes {
+  border: 1px solid var(--edge);
+  padding: 0.85rem;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.security-codes,
+.security-sessions,
+.security-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.security-codes {
+  padding: 0.85rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.security-sessions li,
+.security-events li {
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.security-events time {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ntx-passkey-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.ntx-passkey-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ntx-passkey-heading > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.ntx-passkey-heading h2,
+.ntx-passkey-heading p {
+  margin: 0;
+}
+
+.ntx-passkey-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-block: 1px solid var(--line);
+  font: 0.7rem var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.ntx-passkey-count strong {
+  color: var(--accent);
+}
+
+.ntx-passkey-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 1px dashed var(--edge);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.ntx-passkey-empty svg {
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+}
+
+.ntx-passkey-empty p {
+  margin: 0;
+  max-width: 280px;
+}
+
+.ntx-passkey-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 48px;
+}
+
+.ntx-passkey-button svg {
+  flex-shrink: 0;
+}
+
+.ntx-passkey-signin {
+  display: grid;
+  gap: 0.85rem;
+  text-align: center;
+  margin-block: 1rem;
+}
+
+.ntx-passkey-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font: 0.7rem var(--mono);
+  color: var(--muted);
+}
+
+.ntx-passkey-divider::before,
+.ntx-passkey-divider::after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+
+/* Identity experience: bounded, animated brand panel and task-oriented security controls. */
+.foundation-main:has(.identity-shell) { padding-block: clamp(1rem, 3vw, 2.5rem); }
+.identity-shell { max-width: 78rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 12px; overflow: clip; align-items: stretch; background: var(--panel); }
+.identity-signal { background: radial-gradient(ellipse at 45% 35%, #232d17 0%, #141810 55%, #0c100b 100%); color: #f2f3eb; overflow: visible; }
+.identity-scene { position: sticky; top: 1rem; padding: clamp(1.25rem, 3vw, 2.5rem); display: grid; align-content: start; gap: 1.25rem; }
+.identity-scene .brand .mark { color: #d7f467; }
+.identity-scene-copy { display: grid; gap: .7rem; margin-top: 1.2rem; }
+.identity-scene-copy > span { color: #d7f467; font-size: .72rem; letter-spacing: .12em; }
+.identity-scene-copy h2 { font: 700 clamp(1.65rem, 3vw, 2.8rem)/1.1 var(--display); letter-spacing: -.045em; margin: 0; }
+.identity-scene-copy p, .identity-scene-note { color: #b3b8aa; margin: 0; }
+.identity-scene-note { font: .7rem/1.5 var(--mono); }
+.identity-scene .signal-figure { box-shadow: none; }
+.identity-scene .ntx-graphics-controls { padding: .6rem; }
+.identity-scene .ntx-view-controls .button { width: 40px; min-height: 40px; }
+.identity-scene .ntx-mode-switch button { min-height: 40px; padding-inline: .55rem; }
+.identity-panel { padding: clamp(1.2rem, 3vw, 2.75rem); }
+.identity-panel h1 { font-size: clamp(2rem, 3.4vw, 3.15rem); }
+.identity-password-card { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 1rem; margin-top: 1.25rem; display: grid; gap: 1rem; }
+.identity-setting-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.identity-setting-heading > div { flex: 1 1 12rem; min-width: 0; }
+.identity-setting-heading h2 { font: 700 1.1rem var(--display); margin: 0 0 .3rem; }
+.identity-setting-heading p { margin: 0; font-size: .875rem; }
+.security-activity-link { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: .75rem; }
+.security-activity-page { max-width: 72rem; width: calc(100% - 2rem); margin: auto; display: grid; gap: 1.25rem; }
+.foundation-main:has(.security-activity-page) { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.security-activity-page > .identity-links { margin: 0; font-size: .85rem; color: var(--muted); }
+.activity-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.activity-heading h1 { font: 700 clamp(2rem,4vw,3.25rem)/1.1 var(--display); margin: .5rem 0; letter-spacing: -.04em; }
+.activity-heading p { margin: 0; }
+.activity-kicker { color: var(--accent); font-size: .75rem; letter-spacing: .1em; }
+.activity-card { border: 1px solid var(--line); background: var(--panel); padding: clamp(1rem,3vw,1.75rem); border-radius: 10px; }
+.activity-filters { display: flex; gap: .75rem; flex-wrap: wrap; align-items: end; }
+.activity-filters label { display: grid; gap: .35rem; flex: 1 1 12rem; font-size: .85rem; }
+.activity-filters .field { width: 100%; }
+.activity-event-dot { display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--info); margin-right: .75rem; }
+.activity-pagination { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1rem; flex-wrap: wrap; }
+.security-activity-page > .button { justify-self: start; }
+@media(max-width: 850px) {
+  .identity-shell { grid-template-columns: minmax(0,1fr); }
+  .identity-signal { height: auto; }
+  .identity-scene { position: static; padding: 1.25rem; gap: .75rem; }
+  .identity-scene-copy { margin: 0; }
+  .identity-scene .signal-figure { max-width: 440px; width: 100%; justify-self: center; }
+}
+
+@media(max-width: 850px) {
+  .identity-panel { grid-row: 1; }
+  .identity-signal { grid-row: 2; }
+}
+
+/* Decorative motion is separate from the interactive procedural globe. */
+.identity-signal{position:relative;isolation:isolate;overflow:hidden}
+.identity-signal::before{content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 55% 35%,#d7f46722,transparent 40%),repeating-linear-gradient(120deg,transparent 0 48px,#d7f4670b 49px 50px);animation:nx-identity-drift 22s ease-in-out infinite alternate}
+@keyframes nx-identity-drift{from{transform:translate3d(-4%,-2%,0)}to{transform:translate3d(4%,2%,0)}}
+@media(prefers-reduced-motion:reduce){.identity-signal::before{animation:none}}

@@ -34,6 +34,7 @@ class User(Record, Base):
         CheckConstraint("status IN ('pending', 'active', 'disabled')", name="ck_user_status"),
         {"schema": SCHEMA},
     )
+    display_name: Mapped[str] = mapped_column(String(100), server_default="")
     email: Mapped[str] = mapped_column(String(320), unique=True)
     status: Mapped[str] = mapped_column(String(16), server_default="pending")
 
@@ -46,6 +47,13 @@ class Organization(Record, Base):
         {"schema": SCHEMA},
     )
     slug: Mapped[str] = mapped_column(String(63), unique=True)
+    display_name: Mapped[str] = mapped_column(String(120), server_default="")
+    industry: Mapped[str] = mapped_column(String(100), server_default="")
+    country: Mapped[str] = mapped_column(String(100), server_default="")
+    timezone: Mapped[str] = mapped_column(String(80), server_default="")
+    website: Mapped[str] = mapped_column(String(300), server_default="")
+    description: Mapped[str] = mapped_column(String(2000), server_default="")
+    size: Mapped[str] = mapped_column(String(80), server_default="")
     status: Mapped[str] = mapped_column(String(16), server_default="active")
     policy_version: Mapped[int] = mapped_column(server_default="1")
 
@@ -55,7 +63,7 @@ class Membership(Record, Base):
     __table_args__ = (
         UniqueConstraint("tenant_id", "id", name="uq_membership_tenant_id"),
         UniqueConstraint("tenant_id", "user_id", name="uq_membership_tenant_user"),
-        CheckConstraint("status IN ('active', 'suspended')", name="ck_membership_status"),
+        CheckConstraint("status IN ('active', 'suspended','removed')", name="ck_membership_status"),
         Index("ix_membership_user", "user_id"),
         {"schema": SCHEMA},
     )
@@ -69,7 +77,8 @@ class AuditEvent(Record, Base):
     __table_args__ = (
         UniqueConstraint("tenant_id", "id", name="uq_audit_tenant_id"),
         ForeignKeyConstraint(
-            ["tenant_id", "actor_id"], [f"{SCHEMA}.memberships.tenant_id", f"{SCHEMA}.memberships.id"]
+            ["tenant_id", "actor_id"],
+            [f"{SCHEMA}.memberships.tenant_id", f"{SCHEMA}.memberships.id"],
         ),
         CheckConstraint("outcome IN ('allowed', 'denied', 'failed')", name="ck_audit_outcome"),
         Index("ix_audit_tenant_created", "tenant_id", "created_at", "id"),
@@ -95,6 +104,7 @@ class OutboxEvent(Record, Base):
     type: Mapped[str] = mapped_column(String(80))
     payload: Mapped[dict] = mapped_column(JSONB)
     next_attempt_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(),
+        DateTime(timezone=True),
+        server_default=func.now(),
     )
     lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

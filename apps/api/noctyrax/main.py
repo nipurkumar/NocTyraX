@@ -40,9 +40,15 @@ class Problem(BaseModel):
 
 def problem(status: int, request_id: str, code: str, title: str):
     return JSONResponse(
-        status_code=status, media_type="application/problem+json",
-        content={"type": "about:blank", "title": title, "status": status,
-                 "code": code, "requestId": request_id},
+        status_code=status,
+        media_type="application/problem+json",
+        content={
+            "type": "about:blank",
+            "title": title,
+            "status": status,
+            "code": code,
+            "requestId": request_id,
+        },
     )
 
 
@@ -72,10 +78,12 @@ class RequestBoundary:
             if message["type"] == "http.response.start":
                 status = message["status"]
                 started_response = True
-                message["headers"] = [*message.get("headers", []),
-                                      (b"x-request-id", request_id.encode()),
-                                      (b"x-content-type-options", b"nosniff"),
-                                      (b"cache-control", b"no-store")]
+                message["headers"] = [
+                    *message.get("headers", []),
+                    (b"x-request-id", request_id.encode()),
+                    (b"x-content-type-options", b"nosniff"),
+                    (b"cache-control", b"no-store"),
+                ]
             await send(message)
 
         async def reject(code, key, title):
@@ -83,15 +91,37 @@ class RequestBoundary:
 
         try:
             hosts = [value for name, value in scope["headers"] if name == b"host"]
-            host = re.fullmatch(rb"([a-zA-Z0-9.-]+)(?::[0-9]{1,5})?", hosts[0]) if len(hosts) == 1 else None
+            host = (
+                re.fullmatch(rb"([a-zA-Z0-9.-]+)(?::[0-9]{1,5})?", hosts[0])
+                if len(hosts) == 1
+                else None
+            )
             if host is None or host[1].decode().lower() not in self.trusted_hosts:
                 await reject(400, "invalid_host", "Invalid host")
                 return
+            request_limit = self.limit
+
+            if scope.get("method") == "PUT" and re.fullmatch(
+                r"/api/v1/auth/organizations/"
+                r"[0-9a-fA-F]{8}-"
+                r"[0-9a-fA-F]{4}-"
+                r"[0-9a-fA-F]{4}-"
+                r"[0-9a-fA-F]{4}-"
+                r"[0-9a-fA-F]{12}/branding",
+                scope.get("path", ""),
+            ):
+                request_limit = min(self.limit, 360_000)
+
+            if scope.get("method") == "POST" and re.fullmatch(
+                r"/api/v1/auth/soc/[0-9a-fA-F-]{36}/evidence-file-add", scope.get("path", "")
+            ):
+                request_limit = min(self.limit, 360_000)
+
             lengths = [value for name, value in scope["headers"] if name == b"content-length"]
             if lengths and (len(lengths) != 1 or not lengths[0].isdigit()):
                 await reject(400, "invalid_length", "Invalid request length")
                 return
-            if lengths and (len(lengths[0]) > 10 or int(lengths[0]) > self.limit):
+            if lengths and (len(lengths[0]) > 10 or int(lengths[0]) > request_limit):
                 await reject(413, "request_too_large", "Request too large")
                 return
             body = bytearray()
@@ -107,7 +137,7 @@ class RequestBoundary:
                     status = 499
                     return
                 chunk = message.get("body", b"")
-                if len(body) + len(chunk) > self.limit:
+                if len(body) + len(chunk) > request_limit:
                     await reject(413, "request_too_large", "Request too large")
                     return
                 body.extend(chunk)
@@ -139,15 +169,21 @@ class RequestBoundary:
                 sqlstate = getattr(origin, "sqlstate", None)
                 log.warning(
                     "test_request_failed id=%s error=%s sqlstate=%s frames=%s",
-                    request_id, type(error).__name__,
-                    sqlstate if isinstance(sqlstate, str) and re.fullmatch(r"[A-Z0-9]{5}", sqlstate)
+                    request_id,
+                    type(error).__name__,
+                    sqlstate
+                    if isinstance(sqlstate, str) and re.fullmatch(r"[A-Z0-9]{5}", sqlstate)
                     else None,
                     locations,
                 )
             await reject(500, "internal_error", "Internal server error")
         finally:
-            emit("http_request", request_id=request_id, status=status,
-                 duration_ms=round((monotonic() - started) * 1000, 2))
+            emit(
+                "http_request",
+                request_id=request_id,
+                status=status,
+                duration_ms=round((monotonic() - started) * 1000, 2),
+            )
 
 
 def create_app(settings: Settings | None = None, *, test_diagnostics: bool = False) -> FastAPI:
@@ -158,7 +194,9 @@ def create_app(settings: Settings | None = None, *, test_diagnostics: bool = Fal
         engine = runtime_engine(config.database_url.get_secret_value())
         try:
             with Redis.from_url(
-                config.redis_url.get_secret_value(), socket_connect_timeout=2, socket_timeout=2,
+                config.redis_url.get_secret_value(),
+                socket_connect_timeout=2,
+                socket_timeout=2,
             ) as redis:
                 app.state.engine = engine
                 app.state.redis = redis
@@ -168,11 +206,16 @@ def create_app(settings: Settings | None = None, *, test_diagnostics: bool = Fal
 
     app = FastAPI(title="NocTyraX API", version="0.1.0", lifespan=lifespan)
     app.add_middleware(
-        CORSMiddleware, allow_origins=config.cors_origins,
-        allow_methods=["GET"], allow_headers=["Content-Type"], expose_headers=["X-Request-ID"],
+        CORSMiddleware,
+        allow_origins=config.cors_origins,
+        allow_methods=["GET"],
+        allow_headers=["Content-Type"],
+        expose_headers=["X-Request-ID"],
     )
     app.add_middleware(
-        RequestBoundary, limit=config.max_request_bytes, trusted_hosts=config.trusted_hosts,
+        RequestBoundary,
+        limit=config.max_request_bytes,
+        trusted_hosts=config.trusted_hosts,
         test_diagnostics=test_diagnostics,
     )
     api = APIRouter(prefix="/api/v1")
@@ -192,18 +235,24 @@ def create_app(settings: Settings | None = None, *, test_diagnostics: bool = Fal
 
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, error):
-        return problem(error.status_code, request.state.request_id, "http_error", "Request rejected")
+        return problem(
+            error.status_code, request.state.request_id, "http_error", "Request rejected"
+        )
 
     @api.get("/health/live", response_model=Health)
     def live():
         return Health(status="ok")
 
-    @api.get("/health/ready", response_model=Health, responses={
-        503: {
-            "description": "Unavailable",
-            "content": {"application/problem+json": {"schema": Problem.model_json_schema()}},
+    @api.get(
+        "/health/ready",
+        response_model=Health,
+        responses={
+            503: {
+                "description": "Unavailable",
+                "content": {"application/problem+json": {"schema": Problem.model_json_schema()}},
+            },
         },
-    })
+    )
     def ready(request: Request):
         try:
             with Session(app.state.engine) as session:

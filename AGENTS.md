@@ -20,6 +20,7 @@ Read MASTER_SPEC.md, PLANS.md, PROGRESS.md, SKILLS.md, DECISIONS.md and SECURITY
 - Inspect architecture, dependency declarations and lockfiles before implementation. Verify package compatibility and security before adding or upgrading dependencies. Commit reproducible lockfiles.
 - Run targeted lint and tests during development, then run all relevant checks before phase acceptance. Verify Linux and Docker behavior for Windows-authored files, migration upgrade and rollback, and frontend/backend API contracts.
 - Review security-sensitive code and foreseeable runtime failures before handoff. Fix every discovered blocker that can be resolved in the workspace. Never weaken controls, suppress legitimate errors, or claim unexecuted validation.
+- Integration tests must be repeatable independently and in consecutive full runs against persistent disposable stores; do not rely on fixed tokens or execution order.
 - Combine remaining owner checks into one repository-specific sequence. Use reusable validation scripts where practical that report independent failures and preserve diagnostics. Stop dependent or destructive operations when prerequisites fail.
 
 ## Reporting and continuation

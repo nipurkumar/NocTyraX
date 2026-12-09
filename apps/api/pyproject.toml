@@ -12,6 +12,8 @@ dependencies = [
   "psycopg[binary]>=3.2,<4",
   "redis>=5.2,<8",
   "pydantic-settings>=2.8,<3",
+  "webauthn>=2.2,<3",
+  "pillow>=13.0.0",
 ]
 
 [dependency-groups]

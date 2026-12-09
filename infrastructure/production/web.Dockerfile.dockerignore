@@ -1,0 +1,17 @@
+**
+!apps/
+!apps/web/
+!apps/web/**
+!packages/
+!packages/**
+**/node_modules
+**/.next
+**/.git
+**/.env*
+**/*.pem
+**/*.key
+**/*.dump
+**/*.log
+**/*.tsbuildinfo
+**/coverage
+**/test-results

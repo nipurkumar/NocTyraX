@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     auth_origin: str = "https://localhost"
     auth_local_dev: bool = False
     auth_mail_key: SecretStr | None = None
+    auth_mfa_key: SecretStr | None = None
     auth_mail_directory: str | None = None
     auth_smtp_host: str | None = None
     auth_smtp_port: int = Field(default=465, ge=1, le=65535)
@@ -26,7 +27,7 @@ class Settings(BaseSettings):
     auth_smtp_user: str | None = None
     auth_smtp_password: SecretStr | None = None
 
-    @field_validator("auth_mail_key", mode="before")
+    @field_validator("auth_mail_key", "auth_mfa_key", mode="before")
     @classmethod
     def blank_key(cls, value):
         return value or None
@@ -35,20 +36,29 @@ class Settings(BaseSettings):
     def validate_auth(self):
         origins = self.validate_origins([self.auth_origin])
         if self.auth_local_dev and self.auth_origin not in {
-            "http://127.0.0.1:8731", "http://localhost:8731"
+            "http://127.0.0.1:8731",
+            "http://localhost:8731",
         }:
             raise ValueError("Local authentication requires the loopback web origin")
         if not self.auth_local_dev and not origins[0].startswith("https://"):
             raise ValueError("Authentication requires HTTPS")
-        if self.auth_mail_directory and (
-            not self.auth_local_dev or self.auth_smtp_host
-        ):
+        if self.auth_mail_directory and (not self.auth_local_dev or self.auth_smtp_host):
             raise ValueError("Local email inspection requires exclusive local development mode")
         if self.auth_mail_key:
             try:
                 Fernet(self.auth_mail_key.get_secret_value().encode())
             except ValueError:
                 raise ValueError("Invalid authentication mail key") from None
+        if self.auth_mfa_key:
+            try:
+                Fernet(self.auth_mfa_key.get_secret_value().encode())
+            except ValueError:
+                raise ValueError("Invalid MFA encryption key") from None
+            if (
+                self.auth_mail_key
+                and self.auth_mfa_key.get_secret_value() == self.auth_mail_key.get_secret_value()
+            ):
+                raise ValueError("MFA and mail require separate encryption keys")
         return self
 
     @field_validator("database_url")
@@ -75,8 +85,11 @@ class Settings(BaseSettings):
         try:
             url = urlsplit(value.get_secret_value())
             if (
-                url.scheme in {"redis", "rediss"} and url.hostname and url.password
-                and not url.query and not url.fragment
+                url.scheme in {"redis", "rediss"}
+                and url.hostname
+                and url.password
+                and not url.query
+                and not url.fragment
             ):
                 _ = url.port
                 if url.path and not url.path.lstrip("/").isdigit():
@@ -105,7 +118,9 @@ class Settings(BaseSettings):
                 or any(c.isspace() for c in value)
                 or "*" in value
                 or url.username is not None
-                or url.path or url.query or url.fragment
+                or url.path
+                or url.query
+                or url.fragment
                 or value != f"{url.scheme}://{url.netloc}"
                 or (url.scheme == "http" and url.hostname not in {"localhost", "127.0.0.1"})
             ):

@@ -17,20 +17,23 @@ SCHEMA = "noctyrax"
 def record_columns():
     return (
         sa.Column("id", sa.Uuid(), primary_key=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), nullable=False,
-                  server_default=sa.func.now()),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()
+        ),
     )
 
 
 def tenant_column():
-    return sa.Column("tenant_id", sa.Uuid(), sa.ForeignKey("noctyrax.organizations.id"),
-                     nullable=False)
+    return sa.Column(
+        "tenant_id", sa.Uuid(), sa.ForeignKey("noctyrax.organizations.id"), nullable=False
+    )
 
 
 def upgrade():
     op.execute("CREATE SCHEMA noctyrax AUTHORIZATION noctyrax_owner")
     op.create_table(
-        "users", *record_columns(),
+        "users",
+        *record_columns(),
         sa.Column("email", sa.String(320), unique=True, nullable=False),
         sa.Column("status", sa.String(16), server_default="pending", nullable=False),
         sa.CheckConstraint("email = lower(btrim(email))", name="ck_user_email_normalized"),
@@ -38,7 +41,8 @@ def upgrade():
         schema=SCHEMA,
     )
     op.create_table(
-        "organizations", *record_columns(),
+        "organizations",
+        *record_columns(),
         sa.Column("slug", sa.String(63), unique=True, nullable=False),
         sa.Column("status", sa.String(16), server_default="active", nullable=False),
         sa.Column("policy_version", sa.Integer(), server_default="1", nullable=False),
@@ -47,7 +51,9 @@ def upgrade():
         schema=SCHEMA,
     )
     op.create_table(
-        "memberships", *record_columns(), tenant_column(),
+        "memberships",
+        *record_columns(),
+        tenant_column(),
         sa.Column("user_id", sa.Uuid(), sa.ForeignKey("noctyrax.users.id"), nullable=False),
         sa.Column("status", sa.String(16), server_default="active", nullable=False),
         sa.UniqueConstraint("tenant_id", "id", name="uq_membership_tenant_id"),
@@ -57,7 +63,9 @@ def upgrade():
     )
     op.create_index("ix_membership_user", "memberships", ["user_id"], schema=SCHEMA)
     op.create_table(
-        "audit_events", *record_columns(), tenant_column(),
+        "audit_events",
+        *record_columns(),
+        tenant_column(),
         sa.Column("actor_id", sa.Uuid(), nullable=False),
         sa.Column("action", sa.String(64), nullable=False),
         sa.Column("outcome", sa.String(16), nullable=False),
@@ -69,21 +77,30 @@ def upgrade():
         sa.CheckConstraint("outcome IN ('allowed', 'denied', 'failed')", name="ck_audit_outcome"),
         schema=SCHEMA,
     )
-    op.create_index("ix_audit_tenant_created", "audit_events", ["tenant_id", "created_at", "id"],
-                    schema=SCHEMA)
+    op.create_index(
+        "ix_audit_tenant_created", "audit_events", ["tenant_id", "created_at", "id"], schema=SCHEMA
+    )
     op.create_table(
-        "outbox", *record_columns(), tenant_column(),
+        "outbox",
+        *record_columns(),
+        tenant_column(),
         sa.Column("event_key", sa.String(160), nullable=False),
         sa.Column("type", sa.String(80), nullable=False),
         sa.Column("payload", JSONB(), nullable=False),
-        sa.Column("next_attempt_at", sa.DateTime(timezone=True), nullable=False,
-                  server_default=sa.func.now()),
+        sa.Column(
+            "next_attempt_at",
+            sa.DateTime(timezone=True),
+            nullable=False,
+            server_default=sa.func.now(),
+        ),
         sa.Column("lease_until", sa.DateTime(timezone=True)),
         sa.UniqueConstraint("tenant_id", "id", name="uq_outbox_tenant_id"),
         sa.UniqueConstraint("tenant_id", "event_key", name="uq_outbox_event_key"),
         schema=SCHEMA,
     )
-    op.create_index("ix_outbox_due", "outbox", ["tenant_id", "next_attempt_at", "id"], schema=SCHEMA)
+    op.create_index(
+        "ix_outbox_due", "outbox", ["tenant_id", "next_attempt_at", "id"], schema=SCHEMA
+    )
     for table in ("organizations", "memberships", "audit_events", "outbox"):
         key = "id" if table == "organizations" else "tenant_id"
         op.execute(f"ALTER TABLE noctyrax.{table} ENABLE ROW LEVEL SECURITY")

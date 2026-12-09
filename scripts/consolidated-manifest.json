@@ -1,0 +1,440 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "path": ".env.example",
+      "kind": "text",
+      "accepted": [
+        "493c15c377ed859131e256ef60f024c9883986a51bdae6e95cf0d5d452cf8c72",
+        "906663f34806b4c9decfca4e969642bce0b3a478fbf87b3a0af0490d26f9c966"
+      ],
+      "after": "906663f34806b4c9decfca4e969642bce0b3a478fbf87b3a0af0490d26f9c966"
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "text",
+      "accepted": [
+        "056f1fdc9d6fe7f097a7b3cf2ff129c3cb8d26d1f8481e2a47a1576e77941c79",
+        "aff76a754fdf42ea7d7b4a7e6bcd07cb9db3770fb73678fb7936b0e4f50fe3b9"
+      ],
+      "after": "aff76a754fdf42ea7d7b4a7e6bcd07cb9db3770fb73678fb7936b0e4f50fe3b9"
+    },
+    {
+      "path": "DECISIONS.md",
+      "kind": "text",
+      "accepted": [
+        "83bb8169e2d59b92efff5438542e3a05208ca3621980557e4442d62ce44379db",
+        "51c73597853b760044120058d1c27fa76df3052318894f226aebba9018af1e30",
+        "3dbbc4c4ec0bfd35d2901305cf61c02840ccab697ff2621aab77e5efcda38dbe",
+        "622e0857b16a0a4b02d537255b4c09940f471ed63aa4b2626dfe9ce4f7b30336"
+      ],
+      "after": "622e0857b16a0a4b02d537255b4c09940f471ed63aa4b2626dfe9ce4f7b30336"
+    },
+    {
+      "path": "PLANS.md",
+      "kind": "text",
+      "accepted": [
+        "aa25bf2274fa35efb17f4082aeff387b366776e970fb09bac22e4573c4b1d2b3",
+        "82ddf88617526c6c97a42bc2eb1ba069d8fdc2e43c9f611c46a84748ee3d3343",
+        "149ac709a256962a3ba65a239dbd16c5a8b3295c4d40efcdff19c0da7ad8acd9"
+      ],
+      "after": "149ac709a256962a3ba65a239dbd16c5a8b3295c4d40efcdff19c0da7ad8acd9"
+    },
+    {
+      "path": "PROGRESS.md",
+      "kind": "text",
+      "accepted": [
+        "007aa60eb7c60be5b51a9f061af8b5554739cc1b10ae3fc865ded0d217597b89",
+        "35b26a815d39c7f4880ba60551e9c2e261bb135f8ce313288270abde9b035072",
+        "38b9571fb151c130d02a1612a7d28168a92ca2ebb478f31e9895daa967ddf200",
+        "8b211fc2b7a430f5c4bdc3588f8e361938f7b987dee0aeb5b5f252b79ed09882"
+      ],
+      "after": "8b211fc2b7a430f5c4bdc3588f8e361938f7b987dee0aeb5b5f252b79ed09882"
+    },
+    {
+      "path": "SECURITY.md",
+      "kind": "text",
+      "accepted": [
+        "7640cdd98440e3f7a3cb8c21ecea7465c1477672b4045a8ce274f7534cd0ebfd",
+        "87d3d1823e0e98dca2e09973c5aa314737901b77082e1369b7b9e1eb2eb61d3e",
+        "b475d39199cadac9c5aa354e865688d2bce36495c213e3c4f34166d4c55f88b5",
+        "2491b144d0c95b7eb3e158c534c1740007c8a1743a46678e2bc039e95f8495a8"
+      ],
+      "after": "2491b144d0c95b7eb3e158c534c1740007c8a1743a46678e2bc039e95f8495a8"
+    },
+    {
+      "path": "apps/api/migrations/versions/0003_mfa_sessions.py",
+      "kind": "text",
+      "accepted": [
+        null,
+        "28d3ac2f7ae17d2b4aef073f9ab639673ea76c5bd609b5507676ecad49725008"
+      ],
+      "after": "28d3ac2f7ae17d2b4aef073f9ab639673ea76c5bd609b5507676ecad49725008"
+    },
+    {
+      "path": "apps/api/noctyrax/auth.py",
+      "kind": "text",
+      "accepted": [
+        "7cebdd6dd4c4b55e33fbc076e9406c5928b9deeceeb74b4d7d94eb66c5405ec4",
+        "7361a079bb77d92e2594341a4a3e557dce624ea56e02cce49c686d2183ddf3f5"
+      ],
+      "after": "7361a079bb77d92e2594341a4a3e557dce624ea56e02cce49c686d2183ddf3f5"
+    },
+    {
+      "path": "apps/api/noctyrax/config.py",
+      "kind": "text",
+      "accepted": [
+        "f2bab636e1499afaef53fae4bd6be8df5bc2763cd9249c88a9737e356cdccc7d",
+        "d6f610061fc943b2641f59215d251e32ac4ee63be2f756e24154a7a0192b86c8"
+      ],
+      "after": "d6f610061fc943b2641f59215d251e32ac4ee63be2f756e24154a7a0192b86c8"
+    },
+    {
+      "path": "apps/api/noctyrax/mail.py",
+      "kind": "text",
+      "accepted": [
+        "5bfe266607f8cd41b77637e2d5f33e83501ba8feffa5314feee3d77b7dd888d4",
+        "c8f1424a3f4c73126daab25df811f056e32db13a4eadba0906e68377f4d27492"
+      ],
+      "after": "c8f1424a3f4c73126daab25df811f056e32db13a4eadba0906e68377f4d27492"
+    },
+    {
+      "path": "apps/api/noctyrax/mfa.py",
+      "kind": "text",
+      "accepted": [
+        null,
+        "e77273428fb0fbaff23dc3d3089ac7c48e823dcbd449b815c172d1fb57c5d8c3"
+      ],
+      "after": "e77273428fb0fbaff23dc3d3089ac7c48e823dcbd449b815c172d1fb57c5d8c3"
+    },
+    {
+      "path": "apps/api/tests/test_auth.py",
+      "kind": "text",
+      "accepted": [
+        "ca9adb6adb3842b87e01c745a7c83b15b2da1c4daaf99311f41d1987afc5fd82",
+        "e85f282f39f04bcf039d4c11984ae654e86a176f9b8996c2ce7ab7a6315cbbb7"
+      ],
+      "after": "e85f282f39f04bcf039d4c11984ae654e86a176f9b8996c2ce7ab7a6315cbbb7"
+    },
+    {
+      "path": "apps/api/tests/test_mfa.py",
+      "kind": "text",
+      "accepted": [
+        null,
+        "fa154062cf9546c25852c2bbc07a93d5e5e098aa055d9471f8fef4b89992825c"
+      ],
+      "after": "fa154062cf9546c25852c2bbc07a93d5e5e098aa055d9471f8fef4b89992825c"
+    },
+    {
+      "path": "apps/web/app/(identity)/account-form.tsx",
+      "kind": "text",
+      "accepted": [
+        "6f44461b46fd21f6662898ced443bfd3f29fbb8549eda5288f892a2074362e66",
+        "6e001b7e6f9c17001470a5238e7794e7524469b3989f7e462f19e129211cea2d"
+      ],
+      "after": "6e001b7e6f9c17001470a5238e7794e7524469b3989f7e462f19e129211cea2d"
+    },
+    {
+      "path": "apps/web/app/(identity)/identity.css",
+      "kind": "text",
+      "accepted": [
+        "5a7e9626814e080f57d1c31a3767c8ef3c26212d4a6d51036e89755157dc5d27",
+        "40cb964f121f8e8857f0df8f1d886cf2a38696d0ecfec3f9998c6c5fc75fb60c"
+      ],
+      "after": "40cb964f121f8e8857f0df8f1d886cf2a38696d0ecfec3f9998c6c5fc75fb60c"
+    },
+    {
+      "path": "apps/web/app/(identity)/security-panel.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "eefa79832bbf52efed661b131be1f6e25ec91e8dd88c89e2516adceda430580d"
+      ],
+      "after": "eefa79832bbf52efed661b131be1f6e25ec91e8dd88c89e2516adceda430580d"
+    },
+    {
+      "path": "apps/web/app/api/account/[action]/route.ts",
+      "kind": "text",
+      "accepted": [
+        "038d8cbf9f264a02960e7471b3b83e25b7e11345815e9e312893b1b93ae878b8",
+        "1e425db0b1a3e728657747394f764b153df5bc374d9009969dabc1d2a6f88ab8"
+      ],
+      "after": "1e425db0b1a3e728657747394f764b153df5bc374d9009969dabc1d2a6f88ab8"
+    },
+    {
+      "path": "compose.yaml",
+      "kind": "text",
+      "accepted": [
+        "db63d4e85074182b7bdcfc6a34c009e488e0327c55d782eccd61a3b052f51ae1",
+        "84b101bb964595311d5cca964b75370e096d70d8131271958cdfd4469d8e05ba"
+      ],
+      "after": "84b101bb964595311d5cca964b75370e096d70d8131271958cdfd4469d8e05ba"
+    },
+    {
+      "path": "scripts/validate-phase5a.ps1",
+      "kind": "text",
+      "accepted": [
+        null,
+        "9998d3b4fe5d99fda2f4713677885500aed6c620489bafe61a5bdcdfb040d7a9"
+      ],
+      "after": "9998d3b4fe5d99fda2f4713677885500aed6c620489bafe61a5bdcdfb040d7a9"
+    },
+    {
+      "path": "apps/web/app/about/page.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "920f6a52bbc0fee71cdd76c28f04459dc91935c9963140ca108b963115e30a68"
+      ],
+      "after": "920f6a52bbc0fee71cdd76c28f04459dc91935c9963140ca108b963115e30a68"
+    },
+    {
+      "path": "apps/web/app/architecture/page.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "f59102d419ac9b0994b14fb6138a580085204d37ed9a844bdb13732d77a37298"
+      ],
+      "after": "f59102d419ac9b0994b14fb6138a580085204d37ed9a844bdb13732d77a37298"
+    },
+    {
+      "path": "apps/web/app/demo/[view]/page.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "1259b80ce0cf656d0bca0b6748c7d6a60f48d42c141e8acc52c0f474391293d8"
+      ],
+      "after": "1259b80ce0cf656d0bca0b6748c7d6a60f48d42c141e8acc52c0f474391293d8"
+    },
+    {
+      "path": "apps/web/app/demo/layout.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "76d0de8b17e5e7ee86ca0697f06604c8f658fff2b8c8896cc3f89005b27b6461",
+        "e6fe68a3b856eb805065cf490c9090d76d5c6d5a79e9d72f746cfb93522c7125"
+      ],
+      "after": "e6fe68a3b856eb805065cf490c9090d76d5c6d5a79e9d72f746cfb93522c7125"
+    },
+    {
+      "path": "apps/web/app/demo/page.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "658daa0540e262091200845762c417daa954d8392f474b9fc8ddcb9337567cdc"
+      ],
+      "after": "658daa0540e262091200845762c417daa954d8392f474b9fc8ddcb9337567cdc"
+    },
+    {
+      "path": "apps/web/app/demo/workspace.css",
+      "kind": "text",
+      "accepted": [
+        null,
+        "dc0affee8582ba0907c2e19bc51c1b08395b2ba0186532cca36d0eb98d2c72f4"
+      ],
+      "after": "dc0affee8582ba0907c2e19bc51c1b08395b2ba0186532cca36d0eb98d2c72f4"
+    },
+    {
+      "path": "apps/web/app/demo/workspace.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "ca5040c0e130888d4e29d71e8cc0814d36f41126891f948525eed0af1d107a7a",
+        "1ad09f31c2b17d329b06d70f29edd068cf8cbb1a6515f03a91b8d1ed92ef3578"
+      ],
+      "after": "1ad09f31c2b17d329b06d70f29edd068cf8cbb1a6515f03a91b8d1ed92ef3578"
+    },
+    {
+      "path": "apps/web/app/docs/page.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "2b1702b45093afde58f5e2ccea23df41ef526a40617c72a9d58db7e323997cdc",
+        "63971354105079b52f43ab6ed6f605701e33c9f850db871af6f8f1f06ab3b285"
+      ],
+      "after": "63971354105079b52f43ab6ed6f605701e33c9f850db871af6f8f1f06ab3b285"
+    },
+    {
+      "path": "apps/web/app/error.tsx",
+      "kind": "text",
+      "accepted": [
+        "b028e833d7f4ad97663cae1bf971e549b951b4748f2fd865026cd3da8bfc6482",
+        "b47b5a8c58c685e15797f604549351a6ab4cc7d73139e67711c1bcc56287c133"
+      ],
+      "after": "b47b5a8c58c685e15797f604549351a6ab4cc7d73139e67711c1bcc56287c133"
+    },
+    {
+      "path": "apps/web/app/features/page.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "4f54bfa44e47ffeb75973c03db9dcbfdaf497c6afd29ef7c7a90af024f17f59d",
+        "e5844e3369a9a3a613d6fe5e1f78db18e9ee64e53aa4ddf7e10e8ff35b353e90"
+      ],
+      "after": "e5844e3369a9a3a613d6fe5e1f78db18e9ee64e53aa4ddf7e10e8ff35b353e90"
+    },
+    {
+      "path": "apps/web/app/foundation.css",
+      "kind": "text",
+      "accepted": [
+        "18a9cc33e4a9d6805a3a76fedfa47b4fbdd04b71d2ed6c6ffb1471ff274674e2",
+        "780c78f58539e96af543f444582356bd9f18f7fb1b7bde5ee2dfa935dd413f55"
+      ],
+      "after": "780c78f58539e96af543f444582356bd9f18f7fb1b7bde5ee2dfa935dd413f55"
+    },
+    {
+      "path": "apps/web/app/layout.tsx",
+      "kind": "text",
+      "accepted": [
+        "e521e0535d0d1352790f156a19151b71bd923753eeec3c5a27d6067e6228c765",
+        "e383e148f2668246af3162c5cbc9a236ebc8f28c97b1b4cb8ee527638f2c7f0d"
+      ],
+      "after": "e383e148f2668246af3162c5cbc9a236ebc8f28c97b1b4cb8ee527638f2c7f0d"
+    },
+    {
+      "path": "apps/web/app/loading.tsx",
+      "kind": "text",
+      "accepted": [
+        "872f15235262515ce782d4aaf522dbd72af69b5ddcb90da9f8445c52a133c0a1",
+        "12ad1a24c5636059fc45fffe424181fa8a480eba5eca8b2630c94e2997873043"
+      ],
+      "after": "12ad1a24c5636059fc45fffe424181fa8a480eba5eca8b2630c94e2997873043"
+    },
+    {
+      "path": "apps/web/app/page.tsx",
+      "kind": "text",
+      "accepted": [
+        "db44a7422085b578e64df21fcb072df0ea4fb981dd88b6ec0d20d63f93fa7440",
+        "fc1ceee394338774cb06253f6e9621ebae0275c382c339c18161845d00bfba0f"
+      ],
+      "after": "fc1ceee394338774cb06253f6e9621ebae0275c382c339c18161845d00bfba0f"
+    },
+    {
+      "path": "apps/web/app/product.css",
+      "kind": "text",
+      "accepted": [
+        null,
+        "ada93a9fbbed3d55ae69f37cb76b5c45c58739dfdc3bac688a1e5eaac57f26a5"
+      ],
+      "after": "ada93a9fbbed3d55ae69f37cb76b5c45c58739dfdc3bac688a1e5eaac57f26a5"
+    },
+    {
+      "path": "apps/web/app/status/page.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "e9f6d98c3581e9b0ec3ff51e3d320acaa4639e41886777efa69fd0b83d2628ed"
+      ],
+      "after": "e9f6d98c3581e9b0ec3ff51e3d320acaa4639e41886777efa69fd0b83d2628ed"
+    },
+    {
+      "path": "apps/web/components/public-ui.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "cce98e6110cbb7921855d764263f48b1a2b4674977e84cd01cc15bcef875351e"
+      ],
+      "after": "cce98e6110cbb7921855d764263f48b1a2b4674977e84cd01cc15bcef875351e"
+    },
+    {
+      "path": "apps/web/components/signal-field.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "0a0f22b7c26d3c772fe01e3266414487a302d98cac2b9f038c87d567017ad78c"
+      ],
+      "after": "0a0f22b7c26d3c772fe01e3266414487a302d98cac2b9f038c87d567017ad78c"
+    },
+    {
+      "path": "apps/web/lib/demo.ts",
+      "kind": "text",
+      "accepted": [
+        null,
+        "ae2a7f7dc2544a4804e8293b0a19681322f1801d51f0426070eaa29382d4d8e7",
+        "4ba6dd05178651a39e6514a1c629250cef15fa972120050765ba7cea89324f05"
+      ],
+      "after": "4ba6dd05178651a39e6514a1c629250cef15fa972120050765ba7cea89324f05"
+    },
+    {
+      "path": "apps/web/tests/demo.test.mjs",
+      "kind": "text",
+      "accepted": [
+        null,
+        "d74bc1602d09d77a94af64b9be9a2197e6c99007aff9ff81feae0c66affed023"
+      ],
+      "after": "d74bc1602d09d77a94af64b9be9a2197e6c99007aff9ff81feae0c66affed023"
+    },
+    {
+      "path": "apps/web/app/demo/modules.tsx",
+      "kind": "text",
+      "accepted": [
+        null,
+        "bd9a2218d8a86c13859559be5795b98b748c7af8ab2947cd835ab2bfe16dc565"
+      ],
+      "after": "bd9a2218d8a86c13859559be5795b98b748c7af8ab2947cd835ab2bfe16dc565"
+    },
+    {
+      "path": "apps/web/app/demo/modules.css",
+      "kind": "text",
+      "accepted": [
+        null,
+        "ee4982db3d4054ce9d93d3ce749598d0d53504cf1fc52b128d729ecb013547a3"
+      ],
+      "after": "ee4982db3d4054ce9d93d3ce749598d0d53504cf1fc52b128d729ecb013547a3"
+    },
+    {
+      "path": "apps/web/tests/modules.test.mjs",
+      "kind": "text",
+      "accepted": [
+        null,
+        "b23ab54ed1195187fee63d0b708817ed4d001d7431390ed7ea884e074d7c521a"
+      ],
+      "after": "b23ab54ed1195187fee63d0b708817ed4d001d7431390ed7ea884e074d7c521a"
+    },
+    {
+      "path": "docs/previews/landing-static.png",
+      "kind": "binary",
+      "accepted": [
+        null,
+        "6d202125d229c04152967d434a069d04152532eb7aa621e7c092c9c77f7acd53"
+      ],
+      "after": "6d202125d229c04152967d434a069d04152532eb7aa621e7c092c9c77f7acd53"
+    },
+    {
+      "path": "docs/previews/mission-control-static.png",
+      "kind": "binary",
+      "accepted": [
+        null,
+        "b8d14d2deda63986078affd5b58da3e530ff9e1ac9f5ad61e8d37eb754866a86"
+      ],
+      "after": "b8d14d2deda63986078affd5b58da3e530ff9e1ac9f5ad61e8d37eb754866a86"
+    },
+    {
+      "path": "docs/previews/graph.png",
+      "kind": "binary",
+      "accepted": [
+        null,
+        "f3813c8737c5af0fead4ff01927010774e57ea133ba7b16d9531b0c580fd41dc"
+      ],
+      "after": "f3813c8737c5af0fead4ff01927010774e57ea133ba7b16d9531b0c580fd41dc"
+    },
+    {
+      "path": "docs/previews/attack.png",
+      "kind": "binary",
+      "accepted": [
+        null,
+        "3a917bf666f06b0607710fa3cfa812ab6166b3c79a5a20c4f8a690324e6a36b0"
+      ],
+      "after": "3a917bf666f06b0607710fa3cfa812ab6166b3c79a5a20c4f8a690324e6a36b0"
+    },
+    {
+      "path": "docs/previews/hunt.png",
+      "kind": "binary",
+      "accepted": [
+        null,
+        "b73366222d2c75a0af9daa52151c514c26e7d0943224fa0d2eb80524f3018811"
+      ],
+      "after": "b73366222d2c75a0af9daa52151c514c26e7d0943224fa0d2eb80524f3018811"
+    }
+  ]
+}

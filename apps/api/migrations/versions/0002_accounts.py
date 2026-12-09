@@ -1,4 +1,5 @@
 """Account credentials, one-time grants, sessions and authentication delivery."""
+
 import os
 
 from alembic import op

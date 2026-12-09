@@ -1,0 +1,3 @@
+# Verified deterministic Fernet test fixture
+apps/api/tests/test_auth.py:generic-api-key:35
+217276f49ed6b044c96326b2fa2eb91f52d811b6:apps/api/tests/test_auth.py:generic-api-key:30

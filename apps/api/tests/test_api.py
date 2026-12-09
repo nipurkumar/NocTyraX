@@ -22,10 +22,16 @@ def test_login_commit_failure_does_not_send_cookie(client, monkeypatch):
     session.begin.return_value.__exit__.side_effect = SQLAlchemyError("private transaction detail")
     monkeypatch.setattr(auth, "Session", lambda _: session)
     monkeypatch.setattr(auth, "assert_runtime", lambda _: None)
-    monkeypatch.setattr(auth, "locked_user", lambda *_: SimpleNamespace(
-        id=uuid4(), email="synthetic@example.invalid", status="active",
-        password_hash=auth.DUMMY_HASH,
-    ))
+    monkeypatch.setattr(
+        auth,
+        "locked_user",
+        lambda *_: SimpleNamespace(
+            id=uuid4(),
+            email="synthetic@example.invalid",
+            status="active",
+            password_hash=auth.DUMMY_HASH,
+        ),
+    )
     monkeypatch.setattr(auth, "verify_password", lambda *_: True)
     response = test.post(
         "/api/v1/auth/login",
@@ -74,15 +80,18 @@ def client(settings, monkeypatch):
     redis.__exit__.assert_called_once()
 
 
-@pytest.mark.parametrize("field,value", [
-    ("database_url", "postgresql+psycopg://postgres:synthetic@localhost/noctyrax"),
-    ("database_url", "postgresql+psycopg://noctyrax_runtime:synthetic@localhost/db?user=admin"),
-    ("redis_url", "redis://localhost:6379/0"),
-    ("trusted_hosts", ["*"]),
-    ("cors_origins", ["http://example.test"]),
-    ("cors_origins", ["https://example.test/"]),
-    ("max_request_bytes", 1),
-])
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("database_url", "postgresql+psycopg://postgres:synthetic@localhost/noctyrax"),
+        ("database_url", "postgresql+psycopg://noctyrax_runtime:synthetic@localhost/db?user=admin"),
+        ("redis_url", "redis://localhost:6379/0"),
+        ("trusted_hosts", ["*"]),
+        ("cors_origins", ["http://example.test"]),
+        ("cors_origins", ["https://example.test/"]),
+        ("max_request_bytes", 1),
+    ],
+)
 def test_unsafe_settings_rejected(settings, field, value):
     with pytest.raises(ValidationError):
         Settings(**{**settings, field: value})
@@ -100,11 +109,14 @@ def test_health_contract_and_correlation(client):
     assert schema["components"]["schemas"]["Health"]["properties"]["status"]["const"] == "ok"
 
 
-@pytest.mark.parametrize(("dependency", "error"), [
-    ("db", SQLAlchemyError),
-    ("db", RuntimeIsolationError),
-    ("redis", RedisError),
-])
+@pytest.mark.parametrize(
+    ("dependency", "error"),
+    [
+        ("db", SQLAlchemyError),
+        ("db", RuntimeIsolationError),
+        ("redis", RedisError),
+    ],
+)
 def test_unready_is_sanitized(client, dependency, error):
     test, check, redis = client
     (check if dependency == "db" else redis.ping).side_effect = error("synthetic-secret")
@@ -128,9 +140,10 @@ def test_untrusted_host_and_cors(client):
     assert test.get(url, headers={"host": "untrusted.test"}).status_code == 400
     allowed = test.get(url, headers={"origin": "http://localhost:8731"})
     assert allowed.headers["access-control-allow-origin"] == "http://localhost:8731"
-    assert "access-control-allow-origin" not in test.get(
-        url, headers={"origin": "https://untrusted.test"}
-    ).headers
+    assert (
+        "access-control-allow-origin"
+        not in test.get(url, headers={"origin": "https://untrusted.test"}).headers
+    )
 
 
 def test_bad_requests_and_server_error(client):

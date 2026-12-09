@@ -1,5 +1,7 @@
-.foundation-header{border-bottom:1px solid var(--line);padding-block:1rem}
+.foundation-header{border-bottom:1px solid var(--line);padding-block:.85rem}
 .foundation-main{padding-block:clamp(2.5rem,7vw,6rem)}
+.foundation-main:has(.public-page,.demo-shell){padding-block:0}
+.foundation-main:has(.health-panel),.foundation-main:has(.identity-shell){width:min(100% - 2rem,82rem);margin-inline:auto}
 .health-panel{max-width:36rem;padding-block:1.5rem;border-block:1px solid var(--line);justify-items:start}
 .health-panel h1{font:700 clamp(2rem,6vw,3.5rem)/1 var(--display);letter-spacing:-.05em;margin:0}
 .health-panel p{margin:0;max-width:38ch}

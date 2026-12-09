@@ -1,0 +1,447 @@
+/* Studio surfaces use the existing semantic theme and focus styles. */
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+.studio-panel {
+  margin-bottom: 0.85rem;
+}
+.studio-content {
+  display: grid;
+  gap: 0.9rem;
+}
+.studio-content h3,
+.studio-content p {
+  margin: 0;
+}
+.studio-content h3 {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.studio-content p {
+  line-height: 1.6;
+}
+.studio-content label:not(.studio-check) {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  min-width: 0;
+}
+.studio-content .field {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.studio-content .button {
+  justify-self: start;
+  font-size: 0.78rem;
+  min-height: 40px;
+}
+.studio-notice {
+  padding: 0.75rem 0.9rem;
+  border-left: 2px solid var(--accent);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  margin: 0 0 1rem;
+}
+.studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.studio-flow,
+.studio-trace {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.studio-flow > li,
+.studio-trigger {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  border: 1px solid var(--line);
+  padding: 0.75rem;
+  background: var(--raised);
+}
+.studio-flow > li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: 1.95rem;
+  top: 100%;
+  height: 0.75rem;
+  border-left: 1px dashed var(--accent);
+}
+.studio-node-mark {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--edge);
+  color: var(--accent);
+  font: 600 0.8rem var(--mono);
+}
+.studio-trigger p {
+  font-size: 0.75rem;
+}
+.studio-node-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.55rem;
+}
+.studio-node-fields .studio-actions {
+  grid-column: 1/-1;
+}
+.studio-summary {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1rem;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.studio-summary h3 {
+  font: 600 clamp(1.4rem, 3vw, 2.1rem) var(--mono);
+  color: var(--accent);
+}
+.studio-summary .badge {
+  justify-self: start;
+}
+.studio-trace li {
+  display: grid;
+  gap: 0.35rem;
+  border-left: 2px solid var(--edge);
+  padding: 0.6rem 0.75rem;
+  background: var(--raised);
+  overflow-wrap: anywhere;
+}
+.studio-trace p,
+.studio-trace span {
+  font-size: 0.75rem;
+}
+.studio-state {
+  color: var(--accent);
+  font-family: var(--mono);
+}
+.studio-state[data-state="Blocked"],
+.studio-state[data-state="Approval required"],
+.studio-state[data-state="Waiting"] {
+  color: var(--fg);
+  font-weight: 700;
+}
+.studio-editor {
+  min-height: 21rem;
+  resize: vertical;
+  line-height: 1.65;
+  font-size: 0.83rem;
+  tab-size: 2;
+}
+.studio-code {
+  margin: 0;
+  padding: 0.9rem;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  font: 0.76rem/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 25rem;
+  overflow: auto;
+}
+.studio-hash {
+  font: 0.8rem/1.6 var(--mono);
+  overflow-wrap: anywhere;
+  color: var(--accent);
+}
+.studio-records {
+  display: grid;
+  gap: 0.55rem;
+}
+.studio-select {
+  display: grid;
+  gap: 0.4rem;
+  text-align: left;
+  color: var(--fg);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  padding: 0.8rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.studio-select[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.studio-select:hover {
+  border-color: var(--edge);
+}
+.studio-select small {
+  color: var(--muted);
+}
+.studio-select .mono {
+  font-size: 0.7rem;
+}
+.studio-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.5;
+  font-size: 0.85rem;
+}
+.studio-check input {
+  flex: none;
+  accent-color: var(--accent);
+  margin: 0.25rem 0 0;
+}
+.studio-question {
+  border: 1px solid var(--line);
+  padding: 0.8rem;
+  min-width: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+.studio-question legend {
+  font-weight: 600;
+  max-width: 100%;
+  padding: 0 0.35rem;
+}
+.studio-result {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.studio-content .button:disabled,
+.studio-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.studio-content .module-linked {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 65rem) {
+  .studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 36rem) {
+  .studio-node-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-flow > li,
+  .studio-trigger {
+    grid-template-columns: 1.8rem minmax(0, 1fr);
+    padding: 0.55rem;
+  }
+  .studio-flow > li:not(:last-child):after {
+    left: 1.45rem;
+  }
+  .studio-editor {
+    min-height: 17rem;
+  }
+}
+
+/* ==========================================
+   NOCTYRAX THREAT OPERATIONS MAP
+========================================== */
+
+.ntx-radar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(15rem, 1fr);
+  align-items: start;
+  gap: 0.85rem;
+}
+
+.ntx-radar-layout > section {
+  min-width: 0;
+}
+
+.ntx-radar-scroll {
+  overflow-x: auto;
+  background: #10140f;
+}
+
+.ntx-radar-stage {
+  position: relative;
+  isolation: isolate;
+  min-width: 620px;
+  aspect-ratio: 780 / 500;
+  overflow: hidden;
+  background: #10140f;
+}
+
+.ntx-radar-stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--mono);
+}
+
+.ntx-radar-sweep {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.ntx-radar-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  min-width: 54px;
+  min-height: 44px;
+  padding: 5px 7px;
+
+  background: #171b14;
+  color: #eff4e7;
+  border: 1px solid;
+  border-radius: 4px;
+
+  font: 600 0.7rem var(--mono);
+  cursor: pointer;
+  z-index: 2;
+}
+
+.ntx-radar-node:hover {
+  background: #30382a;
+  z-index: 3;
+}
+
+.ntx-radar-node[aria-pressed="true"] {
+  outline: 2px solid #d7f467;
+  outline-offset: 3px;
+  background: #293321;
+  box-shadow: 0 0 24px rgba(215, 244, 103, 0.13);
+  z-index: 4;
+}
+
+.ntx-radar-node:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+  z-index: 5;
+}
+
+.ntx-radar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ntx-radar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.ntx-radar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.ntx-radar-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.ntx-radar-details {
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+
+.ntx-radar-details > div {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ntx-radar-details dt {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.ntx-radar-details dd {
+  margin: 0;
+  font: 0.78rem var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.ntx-radar-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.ntx-radar-index .badge {
+  justify-self: start;
+}
+
+@keyframes ntx-radar-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ntx-radar-transmit {
+  to {
+    stroke-dashoffset: -55;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ntx-radar-stage[data-motion="true"] .ntx-radar-sweep {
+    animation: ntx-radar-rotate 9s linear infinite;
+  }
+
+  .ntx-radar-stage[data-motion="true"] .ntx-radar-link {
+    animation: ntx-radar-transmit 2s linear infinite;
+  }
+
+  .ntx-radar-node {
+    transition:
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+}
+
+@media (max-width: 80rem) {
+  .ntx-radar-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 48rem) {
+  .ntx-radar-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 34rem) {
+  .ntx-radar-index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ntx-radar-stage *,
+  .ntx-radar-node {
+    animation: none !important;
+    transition: none !important;
+  }
+}

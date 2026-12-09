@@ -1,0 +1,5 @@
+import { DemoLink, PublicPage } from "../../components/public-ui";
+
+export const metadata = { title: "About" };
+
+export default function About() { return <PublicPage label="ABOUT" title="Security through understanding." description="NocTyraX is a cybersecurity engineering portfolio project focused on the work of a security operations analyst."><section className="editorial-section"><h2>Why NocTyraX?</h2><p>Alerts are starting points, not conclusions. The project brings signal triage, investigation context, evidence integrity and accountable decisions into a single product direction.</p><h2>Development principles</h2><p>Security controls take priority over decoration. Synthetic records are clearly labeled. No live organization access, production readiness, threat detection accuracy or response effectiveness is claimed without validation.</p><h2>Current preview</h2><p>The public experience and synthetic workspace demonstrate the intended visual and interaction model while account security and authorization are developed independently.</p><DemoLink/></section></PublicPage>; }

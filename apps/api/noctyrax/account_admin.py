@@ -1,4 +1,5 @@
 """Owner-side lifecycle commands. These operations are deliberately not HTTP routes."""
+
 import argparse
 from uuid import UUID, uuid4
 
@@ -28,31 +29,53 @@ def main():
             if args.action == "invite":
                 if row.status != "active":
                     raise SystemExit("Invitation requires a verified active account")
-                query(db, "SELECT set_config('noctyrax.tenant_id', :id, true)",
-                      id=str(args.organization))
-                active = query(db, """
+                query(
+                    db,
+                    "SELECT set_config('noctyrax.tenant_id', :id, true)",
+                    id=str(args.organization),
+                )
+                active = query(
+                    db,
+                    """
                     SELECT id FROM noctyrax.organizations WHERE id=:id AND status='active'
-                """, id=args.organization).scalar_one_or_none()
+                """,
+                    id=args.organization,
+                ).scalar_one_or_none()
                 if not active:
                     raise SystemExit("Organization unavailable")
-                issue_link(db, settings, row.id, args.email.strip().lower(),
-                           "invite", args.organization)
+                issue_link(
+                    db, settings, row.id, args.email.strip().lower(), "invite", args.organization
+                )
             else:
                 if args.action == "deactivate" and row.status != "active":
                     raise SystemExit("Only verified active accounts can be deactivated")
                 if args.action == "reactivate" and row.status != "disabled":
                     raise SystemExit("Only disabled accounts can be reactivated")
-                query(db, "UPDATE noctyrax.users SET status=:status WHERE id=:id",
-                      id=row.id, status="disabled" if args.action == "deactivate" else "active")
-                query(db, """
+                query(
+                    db,
+                    "UPDATE noctyrax.users SET status=:status WHERE id=:id",
+                    id=row.id,
+                    status="disabled" if args.action == "deactivate" else "active",
+                )
+                query(
+                    db,
+                    """
                     UPDATE noctyrax.account_tokens SET consumed_at=now()
                     WHERE user_id=:id AND consumed_at IS NULL
-                """, id=row.id)
+                """,
+                    id=row.id,
+                )
                 revoke(db, row.id)
-            query(db, """
+            query(
+                db,
+                """
                 INSERT INTO noctyrax.auth_events(user_id,kind,request_id)
                 VALUES (:user,:kind,:id)
-            """, user=row.id, kind=f"operator_{args.action}", id=uuid4())
+            """,
+                user=row.id,
+                kind=f"operator_{args.action}",
+                id=uuid4(),
+            )
     finally:
         engine.dispose()
 

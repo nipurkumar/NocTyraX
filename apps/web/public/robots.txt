@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /workspace
+Disallow: /soc/
+Disallow: /account
+Disallow: /sign-in
+Disallow: /register
+Disallow: /verify-email
+Disallow: /reset-password
+Disallow: /forgot-password
+Disallow: /accept-invitation
+Disallow: /accept-organization-invitation

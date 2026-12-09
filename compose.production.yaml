@@ -1,0 +1,56 @@
+# Candidate deployment overlay. Never use the development .env or database volume.
+name: noctyrax-production
+services:
+  api:
+    ports: !reset []
+    environment:
+      NOCTYRAX_AUTH_LOCAL_DEV: 'false'
+      NOCTYRAX_AUTH_ORIGIN: ${NOCTYRAX_AUTH_ORIGIN:?Set the exact HTTPS public origin}
+    networks: [data, ingress]
+  mail:
+    environment:
+      NOCTYRAX_AUTH_LOCAL_DEV: 'false'
+      NOCTYRAX_AUTH_ORIGIN: ${NOCTYRAX_AUTH_ORIGIN:?Set the exact HTTPS public origin}
+      NOCTYRAX_AUTH_MAIL_DIRECTORY: ''
+      NOCTYRAX_AUTH_SMTP_HOST: ${NOCTYRAX_AUTH_SMTP_HOST:?Set authenticated SMTP host}
+      NOCTYRAX_AUTH_SMTP_USER: ${NOCTYRAX_AUTH_SMTP_USER:?Set SMTP user}
+      NOCTYRAX_AUTH_SMTP_PASSWORD: ${NOCTYRAX_AUTH_SMTP_PASSWORD:?Set SMTP app password}
+      NOCTYRAX_AUTH_SMTP_SENDER: ${NOCTYRAX_AUTH_SMTP_SENDER:?Set verified SMTP sender}
+    volumes: !reset []
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/production/web.Dockerfile
+    image: noctyrax-web:production-candidate
+    environment:
+      NODE_ENV: production
+      NOCTYRAX_WEB_ORIGIN: ${NOCTYRAX_AUTH_ORIGIN:?Set the exact HTTPS public origin}
+      NOCTYRAX_AUTH_ORIGIN: ${NOCTYRAX_AUTH_ORIGIN:?Set the exact HTTPS public origin}
+      NOCTYRAX_API_ORIGIN: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, 'fetch("http://127.0.0.1:8731/").then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))']
+      interval: 20s
+      timeout: 8s
+      retries: 5
+    mem_limit: 768m
+    cpus: 1
+    networks: [ingress]
+  gateway:
+    image: nginx:stable-alpine
+    environment:
+      NOCTYRAX_PUBLIC_HOST: ${NOCTYRAX_PUBLIC_HOST:?Set public DNS hostname}
+      NGINX_ENVSUBST_FILTER: '^NOCTYRAX_PUBLIC_HOST$'
+    volumes:
+      - ./infrastructure/production/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${NOCTYRAX_TLS_DIRECTORY:?Set a private certificate directory}:/etc/noctyrax/tls:ro
+    ports:
+      - '443:443'
+    depends_on:
+      web:
+        condition: service_healthy
+    mem_limit: 128m
+    cpus: 0.5
+    networks: [ingress]
