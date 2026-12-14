@@ -7,7 +7,8 @@
 <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white"/>
 <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white"/>
 </p>
-<p align="center"><a href="https://nipurkumar.vercel.app/projects/noctyrax">Project exhibition</a> · <a href="SECURITY.md">Security policy</a></p>
+<p align="center"><a href="https://noctyrax.vercel.app"><img alt="Live application" src="https://img.shields.io/badge/Live%20Application-Launch%20NocTyraX-16836b?style=for-the-badge&logo=vercel"/></a></p>
+<p align="center"><a href="https://noctyrax.vercel.app">Live application</a> · <a href="https://nipurkumar.vercel.app/projects/noctyrax">Project exhibition</a> · <a href="SECURITY.md">Security policy</a></p>
 
 ## Overview
 
