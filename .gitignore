@@ -64,3 +64,7 @@ playwright/.auth/
 /.pypirc
 auth.json
 credentials.json
+
+# Temporary implementation backups
+*.bak
+*.bundle
